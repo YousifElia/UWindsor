@@ -1,0 +1,22 @@
+import java.io.*;
+
+terminal PLUS, TIMES, LPAREN, RPAREN, ASSIGN, SEMI;
+terminal NUMBER, ID;
+terminal error;
+
+non terminal assignStmt;
+non terminal expr;
+
+precedence left PLUS;
+precedence left TIMES;
+
+start with assignStmt;
+
+assignStmt ::= ID ASSIGN expr SEMI ;
+
+expr ::= expr PLUS expr
+       | expr TIMES expr
+       | LPAREN expr RPAREN
+       | NUMBER
+       | ID
+       ;
